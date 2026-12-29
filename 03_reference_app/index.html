@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self';"
+    />
+    <title>KeplerLab — 行星轨道与霍曼转移物理仿真台</title>
+    <meta
+      name="description"
+      content="基于牛顿多体引力、辛积分器（Yoshida 4 / Velocity Verlet）与 RK4/Euler 对比的交互式行星轨道、霍曼转移及拉格朗日点仿真工作台。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="./favicon.svg" alt="KeplerLab Logo" class="brand-logo" width="26" height="26" />
+          <div class="brand-text">
+            <h1>KeplerLab</h1>
+            <span class="brand-sub">行星轨道 · 霍曼转移 · 拉格朗日点仿真台</span>
+          </div>
+        </div>
+
+        <nav class="view-presets" aria-label="视角预设">
+          <button id="btn-view-inner" class="preset-btn active" type="button">内行星 (2.0 AU)</button>
+          <button id="btn-view-transfer" class="preset-btn" type="button">地火转移</button>
+          <button id="btn-view-system" class="preset-btn" type="button">含木星全景</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="drift-readout" title="实时相对总能量漂移 |ΔE/E0|">
+            <span class="drift-label">|ΔE/E₀|</span>
+            <span id="header-energy-drift" class="mono">0.00e+0</span>
+          </div>
+          <button id="btn-export-json" class="action-btn" type="button">导出 JSON</button>
+          <button id="btn-export-csv" class="action-btn" type="button">导出 CSV</button>
+          <button id="btn-toggle-sidebar" class="action-btn" type="button" aria-expanded="true">收起面板</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="viewport-pane" aria-label="轨道仿真画布">
+          <canvas id="orbit-canvas" width="960" height="680"></canvas>
+
+          <div class="canvas-hud-top">
+            <div class="hud-chip">
+              <span class="hud-key">积分器</span>
+              <span id="hud-integrator" class="hud-val">Yoshida 4th</span>
+            </div>
+            <div class="hud-chip">
+              <span class="hud-key">步长 Δt</span>
+              <span id="hud-dt" class="hud-val mono">1.00 d</span>
+            </div>
+            <div class="hud-chip" id="hud-ghost-chip" hidden>
+              <span class="hud-key">对比幽灵轨</span>
+              <span id="hud-ghost-name" class="hud-val hud-ghost">Euler</span>
+            </div>
+          </div>
+
+          <div class="canvas-hud-bottom">
+            <span id="hud-scale">比例尺 1.0 AU</span>
+            <span class="hud-hint">滚轮缩放 · 拖拽平移 · 点击天体查看轨道根数</span>
+          </div>
+        </section>
+
+        <aside id="inspector-panel" class="inspector" aria-label="仿真参数与遥测面板">
+          <section class="panel-group">
+            <h2>数值积分与物理模型</h2>
+            <label class="field-label" for="select-integrator">主积分器</label>
+            <select id="select-integrator" class="control-select">
+              <option value="yoshida4" selected>Yoshida 4th（四阶辛积分）</option>
+              <option value="verlet">Velocity Verlet（二阶辛积分）</option>
+              <option value="rk4">RK4（四阶龙格-库塔）</option>
+              <option value="euler">Forward Euler（对比·能量发散）</option>
+            </select>
+
+            <label class="field-label" for="select-ghost">幽灵对比轨迹（虚线）</label>
+            <select id="select-ghost" class="control-select">
+              <option value="">关闭对比</option>
+              <option value="euler">Forward Euler（展示发散）</option>
+              <option value="verlet">Velocity Verlet</option>
+              <option value="rk4">RK4</option>
+            </select>
+
+            <div class="slider-row">
+              <label class="field-label" for="range-dt">积分步长 Δt</label>
+              <span id="label-dt" class="mono small-val">1.00 天</span>
+            </div>
+            <input id="range-dt" type="range" min="0.25" max="15" step="0.25" value="1" class="control-range" />
+
+            <div class="toggle-grid">
+              <label class="toggle-item"><input id="chk-jupiter" type="checkbox" checked /> 启用木星摄动</label>
+              <label class="toggle-item"><input id="chk-sun-only" type="checkbox" /> 仅太阳二体近似</label>
+            </div>
+          </section>
+
+          <section class="panel-group">
+            <h2>霍曼转移任务规划</h2>
+            <label class="field-label" for="select-mission">目标转移航线</label>
+            <select id="select-mission" class="control-select">
+              <option value="earth-mars">地球 → 火星（Hohmann）</option>
+              <option value="earth-venus">地球 → 金星（内向转移）</option>
+              <option value="earth-jupiter">地球 → 木星（深空转移）</option>
+              <option value="mars-earth">火星 → 地球（返回窗口）</option>
+            </select>
+
+            <div class="metrics-grid" id="hohmann-metrics">
+              <div class="metric-cell">
+                <span class="m-label">出发 Δv₁</span>
+                <span id="m-dv1" class="m-val mono">—</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">捕获 Δv₂</span>
+                <span id="m-dv2" class="m-val mono">—</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">总 Δv</span>
+                <span id="m-dv-total" class="m-val mono">—</span>
+              </div>
+              <div class="metric-cell">
+                <span class="m-label">转移周期</span>
+                <span id="m-ttrans" class="m-val mono">—</span>
+              </div>
+              <div class="metric-cell metric-span">
+                <span class="m-label">最佳相位角 φ</span>
+                <span id="m-phase" class="m-val mono">—</span>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button id="btn-launch-mission" class="primary-btn" type="button">发射转移探测器</button>
+              <button id="btn-clear-mission" class="secondary-btn" type="button">清除</button>
+            </div>
+            <p id="mission-status" class="status-line">尚未发射探测器。</p>
+          </section>
+
+          <section class="panel-group">
+            <h2>视觉叠加层</h2>
+            <div class="toggle-grid">
+              <label class="toggle-item"><input id="chk-trails" type="checkbox" checked /> 轨道尾迹</label>
+              <label class="toggle-item"><input id="chk-lagrange" type="checkbox" checked /> 日地 L1–L5</label>
+              <label class="toggle-item"><input id="chk-vel" type="checkbox" /> 速度矢量</label>
+              <label class="toggle-item"><input id="chk-force" type="checkbox" /> 引力矢量</label>
+              <label class="toggle-item"><input id="chk-transfer-guide" type="checkbox" checked /> 转移椭圆参考线</label>
+            </div>
+          </section>
+
+          <section class="panel-group">
+            <div class="group-head">
+              <h2>天体瞬时轨道根数</h2>
+              <span id="selected-body-name" class="body-tag">Earth</span>
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-cell"><span class="m-label">日心距 r</span><span id="b-r" class="m-val mono">—</span></div>
+              <div class="metric-cell"><span class="m-label">速度 v</span><span id="b-v" class="m-val mono">—</span></div>
+              <div class="metric-cell"><span class="m-label">半长轴 a</span><span id="b-a" class="m-val mono">—</span></div>
+              <div class="metric-cell"><span class="m-label">偏心率 e</span><span id="b-e" class="m-val mono">—</span></div>
+              <div class="metric-cell"><span class="m-label">周期 T</span><span id="b-T" class="m-val mono">—</span></div>
+              <div class="metric-cell"><span class="m-label">T² / a³</span><span id="b-k3" class="m-val mono">—</span></div>
+            </div>
+          </section>
+
+          <section class="panel-group">
+            <div class="group-head">
+              <h2>守恒误差曲线 (log₁₀)</h2>
+              <span class="legend-inline">
+                <i class="leg-dot leg-e"></i>E
+                <i class="leg-dot leg-l"></i>L
+                <i class="leg-dot leg-g"></i>对比
+              </span>
+            </div>
+            <canvas id="drift-canvas" width="290" height="96"></canvas>
+            <div class="drift-foot">
+              <span>|ΔL/L₀|: <strong id="foot-angmom-drift" class="mono">0.00e+0</strong></span>
+              <span id="foot-ghost-drift" class="mono ghost-text"></span>
+            </div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="playback-bar">
+        <div class="play-controls">
+          <button id="btn-play" class="play-btn" type="button">暂停</button>
+          <button id="btn-step" class="ctrl-btn" type="button">+10 天</button>
+          <button id="btn-reset" class="ctrl-btn" type="button">重置</button>
+        </div>
+
+        <div class="speed-group" aria-label="时间倍率">
+          <span class="ctrl-label">倍速</span>
+          <button class="speed-btn" data-speed="1" type="button">1×</button>
+          <button class="speed-btn active" data-speed="3" type="button">3×</button>
+          <button class="speed-btn" data-speed="10" type="button">10×</button>
+          <button class="speed-btn" data-speed="30" type="button">30×</button>
+        </div>
+
+        <div class="epoch-readout mono">
+          <span>t = <strong id="epoch-yr">0.000</strong> yr</span>
+          <span class="sep">|</span>
+          <span><strong id="epoch-days">0.0</strong> d</span>
+          <span class="sep">|</span>
+          <span>steps: <strong id="epoch-steps">0</strong></span>
+        </div>
+
+        <div class="zoom-controls">
+          <button id="btn-zoom-out" class="ctrl-btn" type="button" aria-label="缩小">−</button>
+          <button id="btn-zoom-reset" class="ctrl-btn" type="button">复位视角</button>
+          <button id="btn-zoom-in" class="ctrl-btn" type="button" aria-label="放大">+</button>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

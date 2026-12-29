@@ -1,0 +1,30 @@
+{
+  "rubric_version": "1.1.0",
+  "scenario": "B1 Visual Coding - Planetary Orbit & Astrodynamics (Hard)",
+  "pass_policy": "ALL visual, functional, quantitative, and mutation checks must evaluate to true (YES).",
+  "checks": [
+    { "id": "V1", "dimension": "visual", "binary": true, "criterion": "At 1280x800 main canvas width >= 65% and height >= 70% with no overflow or overlapping controls." },
+    { "id": "V2", "dimension": "visual", "binary": true, "criterion": "Zero HTTP >= 400 responses, zero console errors, zero page errors (styles.css, favicon.svg, ES modules all 200)." },
+    { "id": "V3", "dimension": "visual", "binary": true, "criterion": "Observatory dark theme with crisp AU reticle, sun glow, distinct planet hues, and legible labels." },
+    { "id": "V4", "dimension": "visual", "binary": true, "criterion": "Ghost Forward Euler dashed overlay visually diverges from Yoshida 4th; log10 drift plot draws E, L, and comparison curves." },
+    { "id": "V5", "dimension": "visual", "binary": true, "criterion": "Earth->Mars Hohmann launch renders dashed ellipse guide, probe trajectory trail, and rotating Earth-Sun L1-L5 markers." },
+    { "id": "F1", "dimension": "functional", "binary": true, "criterion": "Runs offline with zero external dependencies and enforces strict CSP blocking inline script and inline event handler." },
+    { "id": "F2", "dimension": "functional", "binary": true, "criterion": "Playback bar pause/resume, exact +10.000d step (even at dt=3d or dt=15d), reset, and speed multipliers all mutate epoch accurately." },
+    { "id": "F3", "dimension": "functional", "binary": true, "criterion": "View presets (inner/transfer/system), zoom (+/- / reset), and inspector collapse/expand work cleanly." },
+    { "id": "F4", "dimension": "functional", "binary": true, "criterion": "All 4 integrators, dt slider, Jupiter perturbation toggle, and sun-only toggle apply cleanly." },
+    { "id": "F5", "dimension": "functional", "binary": true, "criterion": "Hohmann panel preview matches launched mission plan identically; probe uses honest corridor_flyby status (not fake capture); clear removes probe." },
+    { "id": "F6", "dimension": "functional", "binary": true, "criterion": "JSON and 34-col flat CSV telemetry exports include time series, energy/drift, and all body+spacecraft (x, y, vx, vy)." },
+    { "id": "Q1", "dimension": "quantitative", "binary": true, "threshold": "|T^2/a^3 - 1.0| < 1e-4" },
+    { "id": "Q2", "dimension": "quantitative", "binary": true, "threshold": "Yoshida4 10yr (dt=1d, 6-body) |dE/E0| < 1e-7" },
+    { "id": "Q3", "dimension": "quantitative", "binary": true, "threshold": "Verlet 10yr (dt=1d, 6-body) |dE/E0| < 5e-5 and |dL/L0| < 1e-11" },
+    { "id": "Q4", "dimension": "quantitative", "binary": true, "threshold": "Euler 5yr (dt=2d) |dE/E0| > 1e-2 and > 1e5x worse than Yoshida4" },
+    { "id": "Q5", "dimension": "quantitative", "binary": true, "threshold": "Earth->Mars Hohmann |dvTotal-5.594|<0.05 km/s, |T-258.9|<1.0 d, |phi-44.3|<1.0 deg" },
+    { "id": "Q6", "dimension": "quantitative", "binary": true, "threshold": "Ballistic Earth->Mars probe enters <0.25 AU teaching corridor with honest status=corridor_flyby and deltaV2Applied=false" },
+    { "id": "Q7", "dimension": "quantitative", "binary": true, "threshold": "Earth-Sun CR3BP L1/L2/L3 derivative residual < 1e-10; L4/L5 equilateral distance error < 1e-6" },
+    { "id": "Q8", "dimension": "quantitative", "binary": true, "threshold": "Exact bit-for-bit determinism across repeated 1-year simulations" },
+    { "id": "Q9", "dimension": "quantitative", "binary": true, "threshold": "RK4 2yr relE(1d) < 1e-6 and convergence order 3.2 < p < 5.2 (catches RK4->Euler swap)" },
+    { "id": "Q10", "dimension": "quantitative", "binary": true, "threshold": "Spacecraft mass === 0 and all massive planets remain bit-for-bit identical with vs without probe" },
+    { "id": "Q11", "dimension": "quantitative", "binary": true, "threshold": "Independent trajectory min distance matches activeMission.minTargetDistAU (<1e-12) and 0.5x burn misses (>0.4 AU)" },
+    { "id": "M1-M7", "dimension": "mutation", "binary": true, "threshold": "tests/mutation.test.mjs kills 7/7 injected mutants" }
+  ]
+}

@@ -1,0 +1,9 @@
+[PASS] [V1] Canvas 944x702 inside 1280x800, no overflow
+[PASS] [V2] All static & ES module assets returned HTTP 200
+[PASS] [F1] Real Chromium CSP blocked inline script & onerror (2 violations)
+[PASS] [F2] Pause, reset, and exact +10.0d step verified for dt=1d, 3d, 15d
+[PASS] [F5/V5] Hohmann parity (256.3 d) & honest corridor_flyby (minDist=0.1715 AU, bodies=7, L1-L5=5)
+[PASS] [F4/V4] Ghost Euler diverged (3.54e-02) vs Yoshida4 (9.72e-06)
+[PASS] [F3/F6] Sidebar toggle, JSON schema, and CSV (34 cols, 61 rows with all body coords/vels) verified
+[PASS] [V2] Zero 404s, 0 console errors, 0 page errors across entire session
+[OK] Playwright visual & E2E verification PASSED.

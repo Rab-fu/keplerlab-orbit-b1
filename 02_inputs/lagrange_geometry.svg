@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">
+  <rect width="640" height="380" fill="#0B1019"/>
+  <text x="24" y="34" fill="#EEF2F8" font-family="sans-serif" font-size="16" font-weight="600">CR3BP Rotating Frame — Lagrange Points L1–L5</text>
+  <circle cx="320" cy="195" r="145" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="110" y1="195" x2="545" y2="195" stroke="rgba(148,163,184,0.25)" stroke-width="1"/>
+  <polygon points="320,195 465,195 392.5,69" fill="none" stroke="rgba(245,176,65,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+  <polygon points="320,195 465,195 392.5,321" fill="none" stroke="rgba(245,176,65,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="320" cy="195" r="18" fill="#F5B041"/>
+  <text x="307" y="232" fill="#F5B041" font-family="monospace" font-size="12">M1 (Sun)</text>
+  <circle cx="465" cy="195" r="9" fill="#4DA3FF"/>
+  <text x="452" y="220" fill="#4DA3FF" font-family="monospace" font-size="12">M2 (Earth)</text>
+  <circle cx="428" cy="195" r="4" fill="#5CE1E6"/><text x="420" y="182" fill="#5CE1E6" font-family="monospace" font-size="11">L1</text>
+  <circle cx="502" cy="195" r="4" fill="#5CE1E6"/><text x="494" y="182" fill="#5CE1E6" font-family="monospace" font-size="11">L2</text>
+  <circle cx="175" cy="195" r="4" fill="#5CE1E6"/><text x="167" y="182" fill="#5CE1E6" font-family="monospace" font-size="11">L3</text>
+  <circle cx="392.5" cy="69" r="4.5" fill="#F5B041"/><text x="403" y="72" fill="#F5B041" font-family="monospace" font-size="11">L4 (+60°)</text>
+  <circle cx="392.5" cy="321" r="4.5" fill="#F5B041"/><text x="403" y="325" fill="#F5B041" font-family="monospace" font-size="11">L5 (−60°)</text>
+  <text x="24" y="360" fill="#6E819D" font-family="monospace" font-size="11">x - (1-μ)(x+μ)/|x+μ|³ - μ(x-1+μ)/|x-1+μ|³ = 0   |   CC0 1.0 Original Diagram</text>
+</svg>

@@ -1,0 +1,65 @@
+{
+  "license": "CC0-1.0",
+  "missions": [
+    {
+      "id": "earth-mars",
+      "label": "地球 → 火星 (Hohmann)",
+      "from": "earth",
+      "to": "mars",
+      "reference_circular": {
+        "r1_au": 1.0,
+        "r2_au": 1.523679,
+        "expected_dv1_km_s": 2.945,
+        "expected_dv2_km_s": 2.649,
+        "expected_dv_total_km_s": 5.594,
+        "expected_transfer_days": 258.9,
+        "expected_phase_angle_deg": 44.3
+      }
+    },
+    {
+      "id": "earth-venus",
+      "label": "地球 → 金星 (内向转移)",
+      "from": "earth",
+      "to": "venus",
+      "reference_circular": {
+        "r1_au": 1.0,
+        "r2_au": 0.723332,
+        "expected_dv1_km_s": -2.495,
+        "expected_dv2_km_s": -2.707,
+        "expected_dv_total_km_s": 5.202,
+        "expected_transfer_days": 146.1,
+        "expected_phase_angle_deg": -54.1
+      }
+    },
+    {
+      "id": "earth-jupiter",
+      "label": "地球 → 木星 (深空转移)",
+      "from": "earth",
+      "to": "jupiter",
+      "reference_circular": {
+        "r1_au": 1.0,
+        "r2_au": 5.2044,
+        "expected_dv1_km_s": 8.795,
+        "expected_dv2_km_s": 5.641,
+        "expected_dv_total_km_s": 14.436,
+        "expected_transfer_days": 997.4,
+        "expected_phase_angle_deg": 97.3
+      }
+    },
+    {
+      "id": "mars-earth",
+      "label": "火星 → 地球 (返回窗口)",
+      "from": "mars",
+      "to": "earth",
+      "reference_circular": {
+        "r1_au": 1.523679,
+        "r2_au": 1.0,
+        "expected_dv1_km_s": -2.649,
+        "expected_dv2_km_s": -2.945,
+        "expected_dv_total_km_s": 5.594,
+        "expected_transfer_days": 258.9,
+        "expected_phase_angle_deg": -75.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "dataset_name": "keplerlab_coplanar_solar_system_v1",
+  "units": {
+    "length": "AU (1 AU = 149597870.7 km)",
+    "time": "Julian year (365.25 days = 31557600 s)",
+    "mass": "Solar mass (M_sun)",
+    "G": 39.47841760435743
+  },
+  "provenance": "Derived from standard NASA/IAU J2000 public-domain mean orbital elements reduced to a coplanar 2D ecliptic pedagogical model. Initial Mars phase angle tuned near the Earth->Mars Hohmann launch window (~44.3 deg).",
+  "license": "CC0-1.0",
+  "bodies": [
+    { "id": "sun", "name": "太阳 (Sun)", "shortName": "Sun", "mass": 1.0, "a": 0.0, "e": 0.0, "theta0": 0.0, "color": "#F5B041", "radiusPx": 14, "isStar": true },
+    { "id": "mercury", "name": "水星 (Mercury)", "shortName": "Mercury", "mass": 1.6601e-7, "a": 0.387098, "e": 0.20563, "theta0": 0.45, "color": "#B2B8C2", "radiusPx": 3.5 },
+    { "id": "venus", "name": "金星 (Venus)", "shortName": "Venus", "mass": 2.4478e-6, "a": 0.723332, "e": 0.00677, "theta0": 2.15, "color": "#E6B87A", "radiusPx": 5.5 },
+    { "id": "earth", "name": "地球 (Earth)", "shortName": "Earth", "mass": 3.0035e-6, "a": 1.0, "e": 0.01671, "theta0": 0.0, "color": "#4DA3FF", "radiusPx": 6.0 },
+    { "id": "mars", "name": "火星 (Mars)", "shortName": "Mars", "mass": 3.2272e-7, "a": 1.523679, "e": 0.0934, "theta0": 0.774, "color": "#DF6C4F", "radiusPx": 4.8 },
+    { "id": "jupiter", "name": "木星 (Jupiter)", "shortName": "Jupiter", "mass": 9.5479e-4, "a": 5.2044, "e": 0.0489, "theta0": 1.12, "color": "#D7A87C", "radiusPx": 10.0 }
+  ]
+}

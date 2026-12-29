@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#0B1019"/>
+  <text x="24" y="34" fill="#EEF2F8" font-family="sans-serif" font-size="16" font-weight="600">Hohmann Transfer Geometry (Earth r1 → Mars r2)</text>
+  <circle cx="320" cy="190" r="95" fill="none" stroke="#4DA3FF" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <circle cx="320" cy="190" r="145" fill="none" stroke="#DF6C4F" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <ellipse cx="295" cy="190" rx="120" ry="117" fill="none" stroke="#5CE1E6" stroke-width="2.2"/>
+  <circle cx="320" cy="190" r="16" fill="#F5B041"/>
+  <text x="307" y="220" fill="#F5B041" font-family="monospace" font-size="12">Sun</text>
+  <circle cx="415" cy="190" r="7" fill="#4DA3FF"/>
+  <text x="426" y="194" fill="#4DA3FF" font-family="monospace" font-size="12">Earth (Δv1)</text>
+  <circle cx="175" cy="190" r="6" fill="#DF6C4F"/>
+  <text x="64" y="194" fill="#DF6C4F" font-family="monospace" font-size="12">Arrival (Δv2)</text>
+  <circle cx="424" cy="90" r="5" fill="#DF6C4F" opacity="0.65"/>
+  <line x1="320" y1="190" x2="424" y2="90" stroke="#9FB0C8" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="434" y="94" fill="#9FB0C8" font-family="monospace" font-size="11">Mars at t0 (φ ≈ 44.3°)</text>
+  <text x="24" y="336" fill="#6E819D" font-family="monospace" font-size="11">a_t = (r1 + r2) / 2   |   T_transfer = π √(a_t³ / μ)   |   CC0 1.0 Original Diagram</text>
+</svg>

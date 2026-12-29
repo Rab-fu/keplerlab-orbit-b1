@@ -1,0 +1,98 @@
+TAP version 13
+# [Q2] Yoshida4 10yr (dt=1d, 6-body): |dE/E0|=2.641e-8 |dL/L0|=5.575e-15
+# [Q3] Verlet 10yr (dt=1d, 6-body): |dE/E0|=3.221e-6 |dL/L0|=2.154e-15
+# [Q4] Euler 5yr |dE/E0|=3.630e-2 vs Yoshida4=3.502e-7 (ratio=1.04e+5x)
+# [Q5] earth-mars: dv1=2.945 dv2=2.649 sum=5.594 km/s T=258.9 d phi=44.3 deg
+# [Q5] earth-venus: dv1=-2.495 dv2=-2.707 sum=5.202 km/s T=146.1 d phi=-54.0 deg
+# [Q5] earth-jupiter: dv1=8.794 dv2=5.643 sum=14.437 km/s T=997.8 d phi=97.2 deg
+# [Q5] mars-earth: dv1=-2.649 dv2=-2.945 sum=5.594 km/s T=258.9 d phi=-75.1 deg
+# [Q6] Earth->Mars ballistic flyby: status=corridor_flyby minDist=0.1715 AU (≈2566万km) at t=215.0 d
+# [Q7] L1: x=0.99002658 residual=1.18e-16
+# [Q7] L2: x=1.01003413 residual=4.23e-16
+# [Q7] L3: x=-1.00000125 residual=1.73e-16
+# [F2] dt=1d +10d => actual=10.000000d (steps=10)
+# [F2] dt=3d +10d => actual=10.000000d (steps=4)
+# [F2] dt=15d +10d => actual=10.000000d (steps=1)
+# [Q9] RK4 2yr: dt=2d |dE/E0|=6.635e-7, dt=1d |dE/E0|=2.143e-8, order=4.95
+# [Q11] Nominal minDist=0.1715 AU vs 0.5x-burn miss=0.9663 AU
+# Subtest: Q1: Two-body 1 AU Earth orbit satisfies Kepler third law T^2/a^3 == 1.0
+ok 1 - Q1: Two-body 1 AU Earth orbit satisfies Kepler third law T^2/a^3 == 1.0
+  ---
+  duration_ms: 19.00083
+  type: 'test'
+  ...
+# Subtest: Q2: Yoshida 4th symplectic 10-year 6-body energy drift < 1e-7
+ok 2 - Q2: Yoshida 4th symplectic 10-year 6-body energy drift < 1e-7
+  ---
+  duration_ms: 76.157787
+  type: 'test'
+  ...
+# Subtest: Q3: Velocity Verlet 10-year 6-body energy bounded < 5e-5 and |dL/L0| < 1e-11
+ok 3 - Q3: Velocity Verlet 10-year 6-body energy bounded < 5e-5 and |dL/L0| < 1e-11
+  ---
+  duration_ms: 21.643721
+  type: 'test'
+  ...
+# Subtest: Q4: Forward Euler diverges drastically vs Yoshida 4th (5yr, dt=2d)
+ok 4 - Q4: Forward Euler diverges drastically vs Yoshida 4th (5yr, dt=2d)
+  ---
+  duration_ms: 8.863808
+  type: 'test'
+  ...
+# Subtest: Q5: Hohmann transfer analytical values match 02_inputs/transfer_missions.json
+ok 5 - Q5: Hohmann transfer analytical values match 02_inputs/transfer_missions.json
+  ---
+  duration_ms: 6.989685
+  type: 'test'
+  ...
+# Subtest: Q6: Simulated Earth->Mars Hohmann probe achieves corridor flyby < 0.25 AU (no Δv2 capture claimed)
+ok 6 - Q6: Simulated Earth->Mars Hohmann probe achieves corridor flyby < 0.25 AU (no Δv2 capture claimed)
+  ---
+  duration_ms: 25.501085
+  type: 'test'
+  ...
+# Subtest: Q7: Earth-Sun CR3BP Lagrange points L1-L3 residuals < 1e-10 and L4/L5 equilateral
+ok 7 - Q7: Earth-Sun CR3BP Lagrange points L1-L3 residuals < 1e-10 and L4/L5 equilateral
+  ---
+  duration_ms: 2.111856
+  type: 'test'
+  ...
+# Subtest: Q8: Exact determinism, JSON/CSV body coordinates+velocities, and +10d duration accuracy
+ok 8 - Q8: Exact determinism, JSON/CSV body coordinates+velocities, and +10d duration accuracy
+  ---
+  duration_ms: 75.612519
+  type: 'test'
+  ...
+# Subtest: Q9: RK4 achieves 4th-order convergence and < 1e-6 energy drift (catches Euler swap)
+ok 9 - Q9: RK4 achieves 4th-order convergence and < 1e-6 energy drift (catches Euler swap)
+  ---
+  duration_ms: 24.376631
+  type: 'test'
+  ...
+# Subtest: Q10: Spacecraft is strictly zero-mass test particle (zero planetary back-reaction)
+ok 10 - Q10: Spacecraft is strictly zero-mass test particle (zero planetary back-reaction)
+  ---
+  duration_ms: 10.036941
+  type: 'test'
+  ...
+# Subtest: Q11: Closest-approach distance is genuinely computed from live trajectory (anti-hardcode)
+ok 11 - Q11: Closest-approach distance is genuinely computed from live trajectory (anti-hardcode)
+  ---
+  duration_ms: 19.34429
+  type: 'test'
+  ...
+# Subtest: Input consistency: solar_system_params.json matches engine DEFAULT_PLANETS
+ok 12 - Input consistency: solar_system_params.json matches engine DEFAULT_PLANETS
+  ---
+  duration_ms: 2.3698
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 538.125974

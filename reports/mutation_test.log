@@ -1,0 +1,9 @@
+[KILLED] M1_rk4_swapped_with_euler :: caught by "Q9: RK4 achieves 4th-order convergence and < 1e-6 energy drift (catches Euler swap)"
+[KILLED] M2_nonzero_spacecraft_mass :: caught by "Q10: Spacecraft is strictly zero-mass test particle (zero planetary back-reaction)"
+[KILLED] M3_hardcoded_min_target_distance :: caught by "Q11: Closest-approach distance is genuinely computed from live trajectory (anti-hardcode)"
+[KILLED] M4_yoshida4_swapped_with_euler :: caught by "Q1: Two-body 1 AU Earth orbit satisfies Kepler third law T^2/a^3 == 1.0"
+[KILLED] M5_hohmann_broken_semi_major_axis :: caught by "Q5: Hohmann transfer analytical values match 02_inputs/transfer_missions.json"
+[KILLED] M6_lagrange_L1_hardcoded :: caught by "Q7: Earth-Sun CR3BP Lagrange points L1-L3 residuals < 1e-10 and L4/L5 equilateral"
+[KILLED] M7_advanceByDuration_rounding_bug :: caught by "Q8: Exact determinism, JSON/CSV body coordinates+velocities, and +10d duration accuracy"
+
+MUTATION SUMMARY: 7/7 KILLED
